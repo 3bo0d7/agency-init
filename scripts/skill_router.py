@@ -80,7 +80,8 @@ def guess_category(sid, desc, catmap):
 
 
 def _clean_cell_name(raw):
-    return raw.strip().strip("`").replace("*", "").strip()
+    # strip markdown emphasis, the priority-star marker and legacy "?" markers
+    return raw.strip().strip("`").replace("*", "").replace("\u2605", "").replace("?", "").strip()
 
 
 def load_registry(registry_categories_dir):
