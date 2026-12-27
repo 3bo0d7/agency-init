@@ -1,11 +1,14 @@
 # agency-init
 
-An [OpenCode](https://opencode.ai) skill that scaffolds an **autonomous research & marketing
-agency** on any project — orchestrator + researcher / marketing-strategist / reviewer
-subagents, a memory core, a scorecard, task contracts, and an eval-gated self-improvement kit.
+An [OpenCode](https://opencode.ai) skill that scaffolds an **autonomous multi-phase
+project** (research, marketing, product, content, ops) with an evidence-validated
+agent kit - orchestrator + researcher / reviewer / executor subagents, a kit memory
+router, validated operating protocols, a live scorecard v1, task-contract and test
+templates, a secret-audit tool, and a capability registry - plus a portable
+**cascading skill router** builder to keep installed skills cheap in context.
 
-One command builds a proven, quality-floored multi-agent setup. (Extracted from a 16-module
-build where independent-review scores went 86.9 → 95.25 → 95.05 with zero critical errors.)
+One command builds a proven, quality-floored setup. (Extracted from a 16-module build
+where independent-review scores went 86.9 -> 95.25 -> 95.05 with zero critical errors.)
 
 ## What you need
 
@@ -13,22 +16,23 @@ build where independent-review scores went 86.9 → 95.25 → 95.05 with zero cr
 - **Python 3** on your PATH (the `py` command on Windows, `python3` on macOS/Linux).
 - **git** installed.
 
-No other dependencies. The repo is **self-contained** — it bundles a safe basic project
-initializer, so you do **not** need anything else installed first.
+No other dependencies. The repo is **self-contained** - it bundles a safe basic project
+initializer (`scripts/init_project.py`), so you do **not** need anything else installed
+first.
 
 ## Install (2 minutes)
 
-1. **Download** this repo (green **Code** button → **Download ZIP**, then unzip) — or
-   `git clone https://github.com/<you>/agency-init.git`.
+1. **Download** this repo (green **Code** button -> **Download ZIP**, then unzip) - or
+   `git clone https://github.com/3bo0d7/agency-init.git`.
 2. Copy the skill folder into your OpenCode skills directory, named `agency-init`:
 
    - **Windows:** `C:\Users\<you>\.config\opencode\skills\agency-init\`
    - **macOS / Linux:** `~/.config/opencode/skills/agency-init/`
 
-   So the folder contains `SKILL.md` and `scripts\`. (If the `skills` folder does not exist,
-   create it.)
+   So the folder contains `SKILL.md`, `scripts\`, and `kit\`. (If the `skills` folder
+   does not exist, create it.)
 
-That's it — OpenCode picks the skill up automatically.
+That's it - OpenCode picks the skill up automatically.
 
 ## Use it
 
@@ -38,48 +42,100 @@ Open a **new, empty project folder** in OpenCode, then run:
 /agency-init
 ```
 
-(or just tell the agent: *"set up the agency project"*). The agent will scaffold the agency
-kit, fill in the project plan from your goal, and **wait for your approval** before doing any
-implementation or commits.
+(or just tell the agent: *"set up the agency project"*). The agent will scaffold the
+kit, fill in the project plan from your goal, and **wait for your approval** before
+doing any implementation or commits.
 
 ### Prefer the command line?
 
-You can run the scaffold script yourself from the project root:
+Run the scaffold script yourself from the project root:
 
 ```
-py path\to\agency-init\scripts\init_agency.py
+py path\to\agency-init\scripts\init_agency.py --dry-run   # preview, writes nothing
+py path\to\agency-init\scripts\init_agency.py             # basic scaffold + overlay
+py path\to\agency-init\scripts\init_agency.py --update    # add missing kit files/sections to an existing project
 ```
 
-It is **idempotent** — safe to re-run; it preserves every existing file.
+It is **idempotent** - safe to re-run; it preserves every existing file and appends each
+AGENTS.md section at most once. `--dry-run` shows what would change and writes nothing.
+`--update` refuses to run unless `PROJECT.md` or `HANDOFF.md` already exists.
 
-## What it creates
+### Skill router (optional, recommended with many skills)
+
+Advertising every installed skill costs ~10.4k tokens on every first prompt at 104
+skills (measured: 16,904 -> ~6,500 first-prompt tokens with one router, ~61.5% cut).
+The router keeps ONE advertised skill (`skill-router`) and stores the rest as plain
+files under `skills/skill-router/library/<category>/<id>/SKILL.md`, reached through
+per-category `_index.md` files.
+
+```
+py path\to\agency-init\scripts\skill_router.py --home %USERPROFILE% --scan    # preview table
+py path\to\agency-init\scripts\skill_router.py --home %USERPROFILE% --apply   # back up + build
+py path\to\agency-init\scripts\skill_router.py --home %USERPROFILE% --reindex --apply  # refresh after changes
+```
+
+- Dry-run is the default; `--apply` is required to write anything.
+- `--apply` first creates a zip backup of the skills dirs under
+  `~/.config/opencode/backups/` (rollback = restore it) and refuses to overwrite an
+  existing library (use `--reindex --apply` instead).
+- Library skills are **plain files**: a direct `skill` call with a library id fails;
+  EXCLUDED entries in `_index.md` are on-request only; never pre-create an id dir
+  before moving a skill in. Register categories/statuses in
+  `~/.config/opencode/skills-registry/categories/*.md`
+  (`kit/skills-registry/` is the template; unknown status -> UNTESTED).
+- You can also run `init_agency.py --install-router` (copies the registry template
+  only if absent, then builds the router).
+
+## What it creates (new project)
 
 ```
 your-project/
-├── AGENTS.md            ← project guide + agency rules (layering, boundaries, logging, workers)
-├── PROJECT.md           ← goal, milestones, acceptance checks   (you/agent fill these in)
-├── HANDOFF.md           ← current state + next action
-├── DECISIONS.md         ← append-only decision log
-├── .opencode/agents/    ← researcher.md, marketing-strategist.md, reviewer.md
-├── docs/                ← capability-registry.md, task-contract.md
-├── evidence/            ← research-log.md
-├── working/
-│   ├── lessons/         ← ledger.md
-│   └── experiments/     ← scorecard.md
-├── tools/  resources/  deliverables/
-└── .gitignore           ← already set to version working/{experiments,lessons,eval}
+  AGENTS.md            project guide + agency rules (layering, boundaries, logging,
+                       workers, memory, skill context, experiment/evidence, long-run ops)
+  PROJECT.md           goal, milestones, acceptance checks   (you/agent fill these in)
+  HANDOFF.md           current state + next action
+  DECISIONS.md         append-only decision log
+  .opencode/agents/    researcher.md, reviewer.md, executor.md
+  kit/                 index.md, protocols.md, known-absences.md, key-figures.md,
+                       BUILD-LOG.md, shelf/_example-principle.md, enforcement-guard/README.md
+  docs/                capability-registry.md, task-contract.md, pre-registration.md,
+                       verdict-report-template.md
+  evidence/            research-log.md
+  tools/               secret_audit.py
+  working/
+    experiments/       scorecard.md (kit v1)
+  resources/  deliverables/
+  .gitignore           already set to version working/{experiments,lessons,eval}
 ```
 
 It also runs `git init` and commits **nothing** until you say so.
 
+## What's new in v2
+
+- **Skill router** shipped in the package: `scripts/skill_router.py` (portable,
+  stdlib-only, dry-run default, `--scan` / `--apply` / `--reindex`, pre-apply backup)
+  and generic `kit/skills-registry/` template (lookup-first index, status vocabulary,
+  validation protocol with step-0 security pre-check, A/B cull + visual validation).
+- **Experiment & evidence protocol + long-run ops** in `kit/protocols.md` (s9/s10) and
+  two new short AGENTS.md sections; templates `docs/pre-registration.md` and
+  `docs/verdict-report-template.md`; `tools/secret_audit.py`.
+- **`--dry-run`, `--update`, `--install-router`**; bundled `init_project.py` is used
+  first (global helper only as fallback); per-section idempotent AGENTS.md append.
+- Broader scope: any multi-phase project that wants the evidence-grade kit (quick
+  one-file tasks still use `/start-project`).
+- Dropped a rejected protocol block (local A/B null, not adopted) so protocols stay lean.
+
 ## Safety & rollback
 
-- The initializer **refuses** to run inside a parent repo, a collection of projects, or your
-  home/system folders — it wants one clean project folder.
-- It **never overwrites** existing files.
-- **Rollback = delete the `agency-init` folder** from your skills directory. Nothing else to
-  undo.
+- The initializer **refuses** to run inside a parent repo, a collection of projects, or
+  your home/system folders - it wants one clean project folder.
+- It **never overwrites** existing files or AGENTS.md sections.
+- **Rollback = delete the `agency-init` folder** from your skills directory. For the
+  skill router, restore the backup zip printed by `--apply` (in
+  `~/.config/opencode/backups/`).
+- **Numbers are setup-specific**: keep the rules, re-measure on your hardware. Kit
+  files contain generic evidence tags, no project-private facts or credentials.
 
 ## License
 
-MIT — see `LICENSE`. Use it, fork it, share it.
+MIT - see `LICENSE`. Use it, fork it, share it.
