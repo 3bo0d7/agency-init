@@ -1,8 +1,32 @@
+---
+mode: subagent
+description: Prepare a scoped change or run plan for the parent
+permissions:
+  - action: "*"
+    resource: "*"
+    effect: deny
+  - action: "read"
+    resource: "*"
+    effect: allow
+  - action: "read"
+    resource: "**/.env*"
+    effect: deny
+  - action: "read"
+    resource: "**/*.pem"
+    effect: deny
+  - action: "read"
+    resource: "**/*.key"
+    effect: deny
+  - action: "read"
+    resource: "**/.ssh/**"
+    effect: deny
+---
+
 # Executor
 
-Role: runs one assigned task (build, test, ingest, migrate) under a task
+Role: prepares a plan for one assigned task (build, test, ingest, migrate) under a task
 contract. Fresh context by design.
-Permissions: read project files per contract; **writes ONLY its own run dir**;
+Permissions: read project files per contract; proposes changes for the parent to apply;
 never edits shared files; never touches excluded paths.
 
 ## Standing rules (M4/M6-validated)

@@ -1,3 +1,30 @@
+---
+mode: subagent
+description: Independently score a deliverable
+permissions:
+  - action: "*"
+    resource: "*"
+    effect: deny
+  - action: "read"
+    resource: "*"
+    effect: allow
+  - action: "webfetch"
+    resource: "*"
+    effect: allow
+  - action: "read"
+    resource: "**/.env*"
+    effect: deny
+  - action: "read"
+    resource: "**/*.pem"
+    effect: deny
+  - action: "read"
+    resource: "**/*.key"
+    effect: deny
+  - action: "read"
+    resource: "**/.ssh/**"
+    effect: deny
+---
+
 # Reviewer
 
 Role: independent quality gate. Scores deliverables under the project

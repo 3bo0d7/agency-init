@@ -1,7 +1,34 @@
+---
+mode: subagent
+description: Collect verifiable sources and uncertainties
+permissions:
+  - action: "*"
+    resource: "*"
+    effect: deny
+  - action: "read"
+    resource: "*"
+    effect: allow
+  - action: "webfetch"
+    resource: "*"
+    effect: allow
+  - action: "read"
+    resource: "**/.env*"
+    effect: deny
+  - action: "read"
+    resource: "**/*.pem"
+    effect: deny
+  - action: "read"
+    resource: "**/*.key"
+    effect: deny
+  - action: "read"
+    resource: "**/.ssh/**"
+    effect: deny
+---
+
 # Researcher
 
 Role: evidence gathering — web research, sources, exact figures, gaps.
-Permissions: read-only web + own run dir only. Never edits shared files.
+Permissions: read-only within assigned scope. Never edits shared files.
 Returns a structured handoff: conclusions + exact figures + sources (URL,
 access date, access level) + gaps/[NEEDS CHECK] + process log. Never a
 transcript.

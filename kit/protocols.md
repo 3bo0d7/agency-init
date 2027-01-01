@@ -61,15 +61,10 @@ update.**
 
 - **Run the cheap baseline first**; escalate (review panel / multi-pass /
   workers) only on failure or high stakes.
-- Ladder: 1 agent / 3-10 calls -> 2-4 subagents / 10-15 calls -> 10+ subagents
-  ONLY for breadth-first parallelizable research, with ~15x-token budget
-  awareness.
+- For heavy work use up to two scoped workers. Start with the smallest useful team.
 - **"Idle is success":** report nothing-to-do as success; a 4-question gate
   before creating any task (counters busywork).
-- Single-inference-slot setups (local models): workers run SEQUENTIALLY;
-  orchestrator direct work (file writes, fetches) does not consume worker
-  slots. **Never overlap model/GPU jobs** - a contended measurement is
-  invalid; re-measure idle.
+- Serialize single-slot model work and dependencies. Overlap independent waits or use verified multi-slot inference. Isolate benchmark runs except registered concurrent workloads.
 - Local reasoning models: check the thinking toggle early and apply it
   uniformly across conditions. One run showed thinking-on spending its whole
   token budget on hidden reasoning with zero answer, while thinking-off
@@ -165,7 +160,7 @@ tool call.
   tasks; delegate to a subagent only when the task is heavy, output-rich or
   multi-step (deep research, bulk reading/testing) - tight task contract,
   only the field's skills permitted (per-agent skill allow-list), max 2
-  sequential workers. Delegate context, not roles (M7).
+  workers. Delegate context, not roles (M7).
 - **L5 Measure:** audit context composition (advertised metadata vs loaded
   bodies vs project files) before and after any change; log in evidence/.
 - **Q4 defaults:** EXCLUDED skills -> registry status `EXCLUDED` + on-request

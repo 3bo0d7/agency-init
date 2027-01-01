@@ -7,13 +7,29 @@ router, validated operating protocols, a live scorecard v1, task-contract and te
 templates, a secret-audit tool, and a capability registry - plus a portable
 **cascading skill router** builder to keep installed skills cheap in context.
 
-One command builds a proven, quality-floored setup. (Extracted from a 16-module build
-where independent-review scores went 86.9 -> 95.25 -> 95.05 with zero critical errors.)
+## Quality checks and on-demand workflows
+
+The project guide points to a short operating guide and two workflow prompts under kit/workflows. Load them for conflicting evidence or independent reviews. The prompts do not register slash commands. Workers inherit the configured model. Check effective read and web permissions in your client before delegating. These templates use the OpenCode permissions list format. Keep sensitive material outside the test workspace.
+
+Start with [the evaluation protocol](kit/evaluation/protocol.md). Use Python 3.10+ from this repository.
+
+    python kit/evaluation/evaluate.py inventory
+    python kit/evaluation/evaluate.py activation --events events.jsonl --repeats 3
+    python -B -m unittest discover -s tests
+
+Compare matched outputs blind, test triggering separately and keep costs visible. The optional text comparison requires a running local chat server. Inventory and scoring are offline. Evaluation never changes registry decisions.
+
+For an existing scaffold, preview the optional project copy from the project root. Omit the option when the evaluator is already available. New projects can omit --update.
+
+    python PATH/TO/scripts/init_agency.py --update --with-evaluator --dry-run
+    python PATH/TO/scripts/init_agency.py --update --with-evaluator
+
+Use a new session and ask to audit a skill. Keep raw reports and answer keys private. Check for local policy conflicts and older copies of the kit manually.
 
 ## What you need
 
 - **OpenCode** installed and running.
-- **Python 3** on your PATH (the `py` command on Windows, `python3` on macOS/Linux).
+- **Python 3.10+** on your PATH (the `py` command on Windows, `python3` on macOS/Linux).
 - **git** installed.
 
 No other dependencies. The repo is **self-contained** - it bundles a safe basic project
@@ -39,7 +55,7 @@ That's it - OpenCode picks the skill up automatically.
 Open a **new, empty project folder** in OpenCode, then run:
 
 ```
-/agency-init
+Use agency-init to preview a scaffold for this project.
 ```
 
 (or just tell the agent: *"set up the agency project"*). The agent will scaffold the
@@ -60,11 +76,11 @@ It is **idempotent** - safe to re-run; it preserves every existing file and appe
 AGENTS.md section at most once. `--dry-run` shows what would change and writes nothing.
 `--update` refuses to run unless `PROJECT.md` or `HANDOFF.md` already exists.
 
-### Skill router (optional, recommended with many skills)
+### Skill router (optional, changes global skill locations)
 
-Advertising every installed skill costs ~10.4k tokens on every first prompt at 104
+In one historical setup, advertising every installed skill cost ~10.4k tokens on every first prompt at 104
 skills (measured: 16,904 -> ~6,500 first-prompt tokens with one router, ~61.5% cut).
-The router keeps ONE advertised skill (`skill-router`) and stores the rest as plain
+The router is designed to keep one advertised skill (`skill-router`) and stores the rest as plain
 files under `skills/skill-router/library/<category>/<id>/SKILL.md`, reached through
 per-category `_index.md` files.
 
@@ -110,7 +126,7 @@ your-project/
 
 It also runs `git init` and commits **nothing** until you say so.
 
-## What's new in v2
+## Earlier changes in v2.0
 
 - **Skill router** shipped in the package: `scripts/skill_router.py` (portable,
   stdlib-only, dry-run default, `--scan` / `--apply` / `--reindex`, pre-apply backup)

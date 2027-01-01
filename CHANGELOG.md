@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0
+
+- Add an optional project evaluator with offline inventory, activation metrics, matched panels and a local blind text pilot.
+- Keep detailed procedures on demand, bundle two workflow prompts and narrow worker defaults.
+- Preflight scaffold updates, preserve custom ignore files and reject duplicate router IDs before moving files.
+- Add regression tests for scaffolding, routing and evaluation.
+
 ## 2.0.0 - 2026-12-27
 
 - **Skill router added**: `scripts/skill_router.py` (portable stdlib-only builder:

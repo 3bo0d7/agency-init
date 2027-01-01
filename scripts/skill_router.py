@@ -39,7 +39,7 @@ CATS = ["research", "software", "ux-design", "marketing", "social-content",
         "documents", "workflow-meta", "niche"]
 
 ROUTER_DESC = (
-    "Look up and load the right specialized library skill before any task "
+    "Route skill audits and specialized work for tasks "
     "about research (market/competitor research, startup validation), "
     "software/coding (debugging, tests/TDD, code review, web app testing), "
     "UX/design (visual design direction, accessibility, UI guidelines), "
@@ -161,6 +161,9 @@ def trim_desc(desc, limit=180):
 
 def router_body(bycat):
     cat_lines = []
+    for category in sorted(bycat):
+        if any(item["id"] == "skill-eval" for item in bycat[category]):
+            cat_lines.append(f"For skill activation or value audits, check the {category} index for skill-eval.")
     for cat in sorted(bycat):
         cat_lines.append(f"- **{cat}** ({len(bycat[cat])} skills): read `<base dir>/library/{cat}/_index.md`")
     return (
@@ -250,7 +253,7 @@ def main():
         if not os.path.isdir(lib):
             raise SystemExit("no library at %s" % lib)
         bycat = {}
-        for p in sorted(glob.glob(lib + "/**/SKILL.md", recursive=True)):
+        for p in sorted(glob.glob(lib + "/*/*/SKILL.md")):
             sid = os.path.basename(os.path.dirname(p))
             cat = os.path.basename(os.path.dirname(os.path.dirname(p)))
             txt = open(p, encoding="utf-8", errors="replace").read()
@@ -306,6 +309,9 @@ def main():
     if os.path.exists(lib):
         print("library already exists; use --reindex --apply to refresh indexes (no moves)", file=sys.stderr)
         sys.exit(2)
+    ids = [e["id"].casefold() for e in entries]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("Duplicate skill IDs. Resolve these before moving any skills.")
     if not a.no_backup:
         zpath, n = backup_skills(home, skills_root, agents_root)
         print(f"backup: {zpath} ({n} files) - rollback = restore it over the skills dirs")
