@@ -79,6 +79,26 @@ class Scaffold(unittest.TestCase):
         self.assertEqual(before,(self.p/'AGENTS.md').read_bytes())
         self.assertEqual((e/'protocol.md').read_text(),'local')
         self.assertEqual(ignore.read_text(),'custom\n')
+    def test_quality(self):
+        self.cli('--with-evaluator')
+        self.assertEqual(len(list((self.p/'kit/workflows').glob('*.md'))),10)
+        roles=list((self.p/'.opencode/agents').glob('q-*.md'))
+        self.assertEqual(len(roles),6)
+        for f in roles:
+            s=f.read_text()
+            self.assertNotIn('model:',s)
+            self.assertIn('**/.env*',s)
+            self.assertNotIn('webfetch',s)
+        for d in [self.p/'kit/evaluation',self.p/'.opencode/skills/skill-eval']:
+            result=subprocess.check_output([sys.executable,'-B',d/'quality_score.py',d/'example-score.json'])
+            self.assertIn(b'"automatic_adoption": false',result)
+            self.assertTrue((d/'check_numbers.py').is_file())
+        wf=self.p/'kit/workflows/reframe.md'
+        wf.write_text('custom')
+        self.cli('--update')
+        self.assertEqual(wf.read_text(),'custom')
+        self.assertEqual((self.p/'AGENTS.md').read_text(encoding='utf8').count('## Quality workflows'),1)
+
     def test_negative(self):
         self.cli('--update',success=False)
         (self.p/'tools').touch()

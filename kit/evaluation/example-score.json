@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "id": "synthetic-citation-calibration",
+      "criteria": {
+        "correctness": ["Computed dated rate correctly"],
+        "evidence": ["Names primary record", "Identifies correction date"],
+        "completeness": ["Includes decision"],
+        "intent": ["Respects supplied-only scope"],
+        "reliability": ["Reproducible from the records"],
+        "clarity": ["Uses the requested format"]
+      },
+      "A": {
+        "executed": true,
+        "critical": [],
+        "checks": {"correctness":[true],"evidence":[true,false],"completeness":[true],"intent":[true],"reliability":[true],"clarity":[true]},
+        "tokens": 1200, "seconds": 9
+      },
+      "B": {
+        "executed": true,
+        "critical": [],
+        "checks": {"correctness":[true],"evidence":[true,true],"completeness":[true],"intent":[true],"reliability":[true],"clarity":[true]},
+        "tokens": 1450, "seconds": 10
+      },
+      "orders": ["Y", "X"]
+    }
+  ]
+}

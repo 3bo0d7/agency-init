@@ -7,9 +7,25 @@ router, validated operating protocols, a live scorecard v1, task-contract and te
 templates, a secret-audit tool, and a capability registry - plus a portable
 **cascading skill router** builder to keep installed skills cheap in context.
 
+## Version 2.2
+
+Preview from the target project directory with Python 3.10 or newer.
+
+    python PATH/TO/scripts/init_agency.py --dry-run
+    python PATH/TO/scripts/init_agency.py
+
+Add --update to both commands for an existing scaffold. Existing files are preserved. Compare older templates manually. The original three roles remain for compatibility. The six q-* roles are offline, read-only proposals and reviews. They inherit your model. The parent verifies results and applies approved edits. Use a sandbox for untrusted content.
+
+## Quality workflows
+For substantial uncertainty, choose one reference under kit/workflows. Reframe the goal or interrogate assumptions before a costly commitment. Sharpen ambiguous prompts, compare designs in arena, use deep-research for conflicting evidence and delegate-review for independent checks. Verify deliverables, recall prior decisions or reflect on corrections. Use skill-eval for skill audits. Load only the relevant reference. Use kit/continuity.md at milestones. Approve lasting changes separately. Prefer q-* workers for scoped reads and proposed patches. Check effective permissions before delegation.
+
+See [continuity](kit/continuity.md), [evidence arithmetic](kit/evaluation/numbers.md) and [blinded comparison](kit/evaluation/quality.md). From the repository root try the calibration fixture.
+
+    python kit/evaluation/quality_score.py kit/evaluation/example-score.json
+
 ## Quality checks and on-demand workflows
 
-The project guide points to a short operating guide and two workflow prompts under kit/workflows. Load them for conflicting evidence or independent reviews. The prompts do not register slash commands. Workers inherit the configured model. Check effective read and web permissions in your client before delegating. These templates use the OpenCode permissions list format. Keep sensitive material outside the test workspace.
+The project guide points to a short operating guide and ten workflow references under kit/workflows. Load them for conflicting evidence or independent reviews. The prompts do not register slash commands. Workers inherit the configured model. Check effective read and web permissions in your client before delegating. These templates use the OpenCode permissions list format. Keep sensitive material outside the test workspace.
 
 Start with [the evaluation protocol](kit/evaluation/protocol.md). Use Python 3.10+ from this repository.
 

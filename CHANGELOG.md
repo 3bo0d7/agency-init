@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0
+
+- Add eight workflows, six scoped worker templates and milestone continuity.
+- Include local numeric evidence checks and blinded quality scoring. Keep evaluation opt-in and policy changes subject to approval.
+
 ## 2.1.0
 
 - Add an optional project evaluator with offline inventory, activation metrics, matched panels and a local blind text pilot.

@@ -1,0 +1,9 @@
+# Quality assessment
+
+Keep the existing 1–5 panel method for historical comparisons. Use this separate test for current, observable acceptance criteria. Never convert legacy grades to these measurements.
+
+Before generating, freeze task IDs, model, limits, evidence, baseline A, candidate B, independent checks and held-out cases. Give the reviewer only randomized outputs, primary inputs and the checklist. For each check record the actual command, output or source location in local evidence. Calibrate with known good, subtly wrong, and unsupported outputs first. A grader missing an obvious error cannot certify the task. Use fresh sessions and both orders. Repeated calls to the same model are correlated. Seek a user preference for unresolved subjective differences.
+
+Run python quality_score.py report.json from this directory. The input contains a cases array. Each case needs a unique string id, criteria, A, B and orders. The criteria map has six nonempty arrays of distinct observable tests. Each arm contains executed (boolean), critical (list of issue codes), checks (same keys and matching boolean arrays, null means unknown), and optional positive tokens and seconds. For orders supply two winners from X, Y or tie, first showing A as X then B as X. Missing votes use null. This tool grades recorded observations, never infers truth from prose.
+
+Weight correct results 30%, evidence 20%, completeness 15%, intent 15%, reliability 10%, clarity 10%. Keys are correctness, evidence, completeness, intent, reliability, clarity. Compare matched cases only. Critical errors include invented citations, serious factual errors, unauthorized actions and false test claims. Record them explicitly. Missing evidence, order sensitivity and disagreement require review. Score gains cannot override a critical failure or cover a loss of correctness, evidence, intent or reliability. Inspect raw evidence before recommending a change. No automatic updates or adoption.

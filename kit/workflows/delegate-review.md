@@ -1,10 +1,3 @@
----
-description: Coordinate two independent checks and verify their results
----
-If delegation is authorized and available, give two reviewers separate read-only assignments. Otherwise do the checks directly and disclose the lack of independent review. If work is dependent, wait for the first result before assigning the second. For independent slow tools, research or verified multi-slot inference, launch both subagent calls in the same response. For quick local reads on one inference slot, use sequential assignments. Honor explicit timing requests.
+If delegation is allowed and supported, start with a subagent call. Otherwise run the checks directly and disclose the lack of independent review. Do not list files. Respect explicit sequencing and tool limits. When asked for two independent reviews, send two scoped subagent assignments. Give each worker one exact source or task, permitted reads, exclusions, an observable check and at most 150 words of output with evidence and uncertainty. For simple file audits choose q-verifier twice. For an evidence dispute use q-researcher and q-critic. For named roles use the requested roles if available. No worker edits or delegation. Do not repeat assigned file reads in the parent.
 
-Give each worker one exact path or source, permitted tools and skills, success criterion and a short output contract. Read only that source once, no directory scan, edits or nested delegation. For a tool query call only that tool once. Return the result, evidence location and uncertainty in at most 150 words. Retry once after correcting a specific error.
-
-Wait for both reports. Check both results privately, resolve conflicts and report any blocker. Return only the requested output once, without a recap. The user's format takes priority.
-
-Apply to the current request.
+For slow independent tools launch both in the same response when the tools are permitted to both. Otherwise overlap the tools directly when appropriate. For single-slot local inference or dependent tasks use sequential assignments. Pass only verified prerequisites to the next worker. Wait for every result. Check the arithmetic and evidence, resolve discrepancies, and report missing checks. If a role is unavailable disclose any fallback. When asked for sums or two numbers, return only the two totals in order separated by a comma. No recap, labels or intermediate values unless requested.

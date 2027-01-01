@@ -40,6 +40,27 @@ FILES = {
 
 # (skill kit source, project destination) - kit rules (M4-M7 validated) + v2 additions
 KIT_FILES = [
+    ('agents/q-architect.md', '.opencode/agents/q-architect.md'),
+    ('agents/q-critic.md', '.opencode/agents/q-critic.md'),
+    ('agents/q-evaluator.md', '.opencode/agents/q-evaluator.md'),
+    ('agents/q-executor.md', '.opencode/agents/q-executor.md'),
+    ('agents/q-researcher.md', '.opencode/agents/q-researcher.md'),
+    ('agents/q-verifier.md', '.opencode/agents/q-verifier.md'),
+    ('continuity.md', 'kit/continuity.md'),
+    ('evaluation/check_numbers.py', 'kit/evaluation/check_numbers.py'),
+    ('evaluation/example-score.json', 'kit/evaluation/example-score.json'),
+    ('evaluation/numbers.md', 'kit/evaluation/numbers.md'),
+    ('evaluation/quality.md', 'kit/evaluation/quality.md'),
+    ('evaluation/quality_score.py', 'kit/evaluation/quality_score.py'),
+    ('workflows/arena.md', 'kit/workflows/arena.md'),
+    ('workflows/interrogate.md', 'kit/workflows/interrogate.md'),
+    ('workflows/recall.md', 'kit/workflows/recall.md'),
+    ('workflows/reflect.md', 'kit/workflows/reflect.md'),
+    ('workflows/reframe.md', 'kit/workflows/reframe.md'),
+    ('workflows/sharpen.md', 'kit/workflows/sharpen.md'),
+    ('workflows/skill-eval.md', 'kit/workflows/skill-eval.md'),
+    ('workflows/verify.md', 'kit/workflows/verify.md'),
+
     ('operating-guide.md', 'kit/operating-guide.md'),
     ('workflows/deep-research.md', 'kit/workflows/deep-research.md'),
     ('workflows/delegate-review.md', 'kit/workflows/delegate-review.md'),
@@ -71,7 +92,7 @@ def main(argv=None):
     kit_files = list(KIT_FILES)
     if '--with-evaluator' in args:
         args.remove('--with-evaluator')
-        for name in ('SKILL.template.md','protocol.md','evaluate.py','compare.py','research-cases.json'):
+        for name in ('SKILL.template.md','protocol.md','evaluate.py','compare.py','research-cases.json','quality.md','quality_score.py','numbers.md','check_numbers.py','example-score.json'):
             dest = 'SKILL.md' if name == 'SKILL.template.md' else name
             kit_files.append(('evaluation/' + name, '.opencode/skills/skill-eval/' + dest))
     i = 0
@@ -178,7 +199,7 @@ def main(argv=None):
     # --- AGENTS.md: per-section append (each section once, never overwrite) -------
     am = r / 'AGENTS.md'
     t = am.read_text(encoding='utf-8') if am.exists() else ''
-    for heading, body in AGENTS_SECTIONS:
+    for heading, body in AGENTS_SECTIONS + [('## Quality workflows','## Quality workflows\nFor substantial uncertainty, choose one reference under kit/workflows. Reframe the goal or interrogate assumptions before a costly commitment. Sharpen ambiguous prompts, compare designs in arena, use deep-research for conflicting evidence and delegate-review for independent checks. Verify deliverables, recall prior decisions or reflect on corrections. Use skill-eval for skill audits. Load only the relevant reference. Use kit/continuity.md at milestones. Approve lasting changes separately. Prefer q-* workers for scoped reads and proposed patches. Check effective permissions before delegation.\n')]:
         if heading in t.splitlines():
             print('Preserved  AGENTS.md:', heading)
             continue

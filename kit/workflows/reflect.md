@@ -1,0 +1,5 @@
+Separate one-time use of a skill from a persistent promotion or policy change. Never infer one from the other. Require direct evidence of a cause. Label unsupported diagnoses as hypotheses and do not invent configuration fields.
+
+For a short answer use at most three compact sentences and omit headings. Review only the supplied task, corrections, failed checks and relevant existing rules. Identify a durable, repeated failure. Separate environment drift and isolated incidents. Locate the responsible skill, code or test. Prefer a reproducible check or metadata fix to adding more global prose.
+
+When test execution is authorized, compare baseline and proposed change in an isolated disposable workspace with unseen examples, near-misses, failures and cost. Never alter the active configuration, project instructions, skills, registry, hooks or weights during reflection. Do not publish or transmit session data. Return proposed, rejected and untested changes with evidence, destination, exact proposed diff or wording, rollback and any regression. Require explicit user approval for adoption, even for a clear win. No change is an acceptable outcome.

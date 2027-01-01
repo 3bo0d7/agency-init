@@ -15,3 +15,6 @@ Use the scripts in this directory. If this skill was installed as a library entr
 4. Compare the same task without and with the skill. Use compare.py for text-only local tests. For tools or scaffolders use fresh project copies and observable integration checks. Where existing panel evidence is available use evaluate.py panels. Never substitute a synthetic scenario for an integration test.
 5. Grade blind. Use deterministic checks for precise requirements and independent reviewers for subjective outputs. Verify facts, artifacts and critical failures. Reconcile swapped comparisons, report disagreement and mark weak evidence. Avoid a single blended quality/cost score.
 6. Return a per-skill table of quality differences, activation precision and recall, errors, token and time ratios, confidence and the next smallest test. Distinguish incomplete, inconclusive, promising, harmful and confirmed. Prefer a narrower trigger for an expensive specialist with a reliable niche. Keep the baseline for ties unless there is a measured operational benefit. Ask before changing existing registry decisions.
+
+
+For blinded comparisons read quality.md and use quality_score.py. Check quoted operands with numbers.md and check_numbers.py. Never promote automatically.
