@@ -50,6 +50,7 @@ KIT_FILES = [
     ('evaluation/check_numbers.py', 'kit/evaluation/check_numbers.py'),
     ('evaluation/example-score.json', 'kit/evaluation/example-score.json'),
     ('evaluation/numbers.md', 'kit/evaluation/numbers.md'),
+    ('evaluation/protocol.md', 'kit/evaluation/protocol.md'),
     ('evaluation/quality.md', 'kit/evaluation/quality.md'),
     ('evaluation/quality_score.py', 'kit/evaluation/quality_score.py'),
     ('workflows/arena.md', 'kit/workflows/arena.md'),

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1
+
+- Ship the referenced evaluation protocol in the default project kit. Verify the arithmetic helper with matching and mismatched evidence in a fresh project.
+
 ## 2.2.0
 
 - Add eight workflows, six scoped worker templates and milestone continuity.

@@ -79,6 +79,22 @@ class Scaffold(unittest.TestCase):
         self.assertEqual(before,(self.p/'AGENTS.md').read_bytes())
         self.assertEqual((e/'protocol.md').read_text(),'local')
         self.assertEqual(ignore.read_text(),'custom\n')
+    def test_default_workflow_references(self):
+        self.cli()
+        d = self.p / 'kit/evaluation'
+        self.assertTrue((d / 'protocol.md').is_file())
+        self.assertFalse((self.p / '.opencode/skills/skill-eval').exists())
+        (self.p / 'quote.txt').write_text('price 125')
+        spec = dict(inputs={'cost':dict(value=125, file='quote.txt',line=1,quote='price 125'),
+                           'limit':dict(value=125,assumption='Inclusive limit')},steps=[],compare=['cost','<=','limit'])
+        import json
+        args = [sys.executable,'-B',d/'check_numbers.py','-']
+        result = subprocess.run(args,cwd=self.p,text=True,input=json.dumps(spec),capture_output=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertTrue(json.loads(result.stdout)['passed'])
+        spec['inputs']['cost']['value'] = 120
+        self.assertNotEqual(subprocess.run(args,cwd=self.p,text=True,input=json.dumps(spec),capture_output=True).returncode,0)
+
     def test_quality(self):
         self.cli('--with-evaluator')
         self.assertEqual(len(list((self.p/'kit/workflows').glob('*.md'))),10)

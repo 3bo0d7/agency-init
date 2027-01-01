@@ -7,7 +7,7 @@ router, validated operating protocols, a live scorecard v1, task-contract and te
 templates, a secret-audit tool, and a capability registry - plus a portable
 **cascading skill router** builder to keep installed skills cheap in context.
 
-## Version 2.2
+## Version 2.2.1
 
 Preview from the target project directory with Python 3.10 or newer.
 
